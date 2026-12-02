@@ -1,0 +1,203 @@
+[gd_scene format=3 uid="uid://ciukanrfwocb1"]
+
+[ext_resource type="Script" uid="uid://cs8u4cnih4gxj" path="res://scripts/ui/score_bar.gd" id="1_6slj7"]
+[ext_resource type="Texture2D" uid="uid://dswhafuqpkm4c" path="res://assets/kenney_game-icons/PNG/White/2x/star.png" id="2_payja"]
+[ext_resource type="Script" uid="uid://cl7bg5ra1p45p" path="res://addons/ya3/animators/control_animators/scale_animator.gd" id="3_payja"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_payja"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6slj7"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[node name="ScoreBar" type="Control" unique_id=1144494532]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+script = ExtResource("1_6slj7")
+
+[node name="Panel" type="Panel" parent="." unique_id=25450190]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_payja")
+
+[node name="FGPanel" type="Panel" parent="Panel" unique_id=1772490779]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 46.465
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6slj7")
+
+[node name="Star1Control" type="Control" parent="Panel" unique_id=1134735398]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -25.0
+offset_right = 50.0
+offset_bottom = 25.0
+grow_vertical = 2
+
+[node name="Star1" type="TextureRect" parent="Panel/Star1Control" unique_id=1317701112]
+self_modulate = Color(0.11764706, 0.11764706, 0.11764706, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -25.0
+offset_right = -25.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("2_payja")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star1" type="TextureRect" parent="Panel/Star1Control/Star1" unique_id=1700978470]
+unique_name_in_owner = true
+visible = false
+self_modulate = Color(1, 0.76862746, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("2_payja")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star1Animator" type="Node" parent="Panel/Star1Control/Star1/Star1" unique_id=1019409876]
+unique_name_in_owner = true
+script = ExtResource("3_payja")
+scale_after = Vector2(1.5, 1.5)
+transition_type = 6
+ease_type = 1
+metadata/_custom_type_script = "uid://cl7bg5ra1p45p"
+
+[node name="Star2Control" type="Control" parent="Panel" unique_id=926848924]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 100.0
+offset_top = -25.0
+offset_right = 150.0
+offset_bottom = 25.0
+grow_vertical = 2
+
+[node name="Star2" type="TextureRect" parent="Panel/Star2Control" unique_id=1443008592]
+self_modulate = Color(0.11764706, 0.11764706, 0.11764706, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_right = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("2_payja")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="Panel/Star2Control/Star2" unique_id=268989588]
+unique_name_in_owner = true
+visible = false
+self_modulate = Color(1, 0.76862746, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("2_payja")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2Animator" type="Node" parent="Panel/Star2Control/Star2/Star2" unique_id=491730705]
+unique_name_in_owner = true
+script = ExtResource("3_payja")
+scale_after = Vector2(1.5, 1.5)
+transition_type = 6
+ease_type = 1
+metadata/_custom_type_script = "uid://cl7bg5ra1p45p"
+
+[node name="Star3Control" type="Control" parent="Panel" unique_id=1182658075]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 200.0
+offset_top = -25.0
+offset_right = 250.0
+offset_bottom = 25.0
+grow_vertical = 2
+
+[node name="Star3" type="TextureRect" parent="Panel/Star3Control" unique_id=1610594314]
+self_modulate = Color(0.11764706, 0.11764706, 0.11764706, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_right = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_payja")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="Panel/Star3Control/Star3" unique_id=668245871]
+unique_name_in_owner = true
+visible = false
+self_modulate = Color(1, 0.76862746, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_payja")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3Animator" type="Node" parent="Panel/Star3Control/Star3/Star3" unique_id=218047089]
+unique_name_in_owner = true
+script = ExtResource("3_payja")
+scale_after = Vector2(1.5, 1.5)
+transition_type = 6
+ease_type = 1
+metadata/_custom_type_script = "uid://cl7bg5ra1p45p"

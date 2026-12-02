@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://dyjfnhrl43lbo"]
+
+[ext_resource type="Script" uid="uid://be0ksxffe0tqe" path="res://scripts/ui/pop-ups/credits_pop_up.gd" id="1_ifkdb"]
+[ext_resource type="StyleBox" uid="uid://35xivwrtdkin" path="res://styles/pop-up-background.tres" id="3_ua4yr"]
+[ext_resource type="LabelSettings" uid="uid://cun715m5bjio0" path="res://styles/pop-up-title.tres" id="4_3bgjg"]
+[ext_resource type="PackedScene" uid="uid://v2jrpws85q3x" path="res://scenes/ui/elevated-button.tscn" id="5_c725g"]
+[ext_resource type="Texture2D" uid="uid://d32vmtlqytdis" path="res://assets/kenney_game-icons/PNG/White/2x/arrowLeft.png" id="6_h6rkd"]
+[ext_resource type="Script" uid="uid://cjgpuyqe3bebq" path="res://scripts/animations/scale-animation.gd" id="8_v1y66"]
+[ext_resource type="PackedScene" uid="uid://650wcamyebdd" path="res://scenes/ui/input-blocker.tscn" id="9_i4r7a"]
+
+[sub_resource type="Gradient" id="Gradient_4ucft"]
+colors = PackedColorArray(0.92156863, 0.9411765, 0.99215686, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ifkdb"]
+gradient = SubResource("Gradient_4ucft")
+fill_from = Vector2(1, 0)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4d1cq"]
+font_size = 24
+font_color = Color(0.24594375, 0.3238373, 0.40169263, 1)
+
+[node name="CreditsPopup" type="Control" unique_id=411554001]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ifkdb")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2002889990]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.39215687)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1034642701]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_styles/panel = ExtResource("3_ua4yr")
+
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer" unique_id=1020255819]
+layout_mode = 2
+theme_override_constants/margin_left = 38
+theme_override_constants/margin_top = 38
+theme_override_constants/margin_right = 38
+theme_override_constants/margin_bottom = 38
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer2" unique_id=571132403]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LevelName" type="Label" parent="PanelContainer/MarginContainer2/VBoxContainer" unique_id=144559931]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 6
+text = "Credits"
+label_settings = ExtResource("4_3bgjg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer2/VBoxContainer" unique_id=390324518]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/MarginContainer2/VBoxContainer/MarginContainer" unique_id=361859924]
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 2
+theme_override_colors/scroll_hint_vertical_color = Color(1, 1, 1, 1)
+theme_override_icons/scroll_hint_vertical = SubResource("GradientTexture2D_ifkdb")
+vertical_scroll_mode = 3
+scroll_hint_mode = 1
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer2/VBoxContainer/MarginContainer/ScrollContainer" unique_id=125230933]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
+text = "Created by
+LiteralSoofa
+
+Programming & Game Design
+LiteralSoofa
+
+Art & Visual Design
+LiteralSoofa
+Public Domain Creators
+
+Music & Sound
+Public Domain Creators
+
+Special Thanks
+Everyone who played, tested, and provided feedback.
+
+
+© 2026 LiteralSoofa"
+label_settings = SubResource("LabelSettings_4d1cq")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Control" type="Control" parent="PanelContainer" unique_id=515001311]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/Control" unique_id=707555448]
+custom_minimum_size = Vector2(100, 150)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -75.0
+offset_top = -25.0
+offset_right = 75.0
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="ElevatedButton_Back" parent="PanelContainer/Control/HBoxContainer2" unique_id=378138671 instance=ExtResource("5_c725g")]
+layout_mode = 2
+size_flags_horizontal = 3
+corner_radius = 100
+left_margin = 15
+top_margin = 15
+right_margin = 15
+bottom_margin = 15
+icon_texture = ExtResource("6_h6rkd")
+icon_tint = Color(0.24705882, 0.3254902, 0.4, 1)
+
+[node name="ScaleAnimation" type="Node" parent="PanelContainer" unique_id=315559271]
+script = ExtResource("8_v1y66")
+duration = 0.2
+play_on_ready = true
+metadata/_custom_type_script = "uid://cjgpuyqe3bebq"
+
+[node name="InputBlocker" parent="." unique_id=14641708 instance=ExtResource("9_i4r7a")]
+layout_mode = 1
+
+[connection signal="pressed" from="PanelContainer/Control/HBoxContainer2/ElevatedButton_Back" to="." method="_on_elevated_button_back_pressed"]

@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://v2jrpws85q3x"]
+
+[ext_resource type="Script" uid="uid://cp6nycrv774vp" path="res://scripts/ui/elevated-button.gd" id="1_qcdi4"]
+[ext_resource type="AudioStream" uid="uid://s068q3kawr5n" path="res://assets/kenney_interface-sounds/Audio/click_002.ogg" id="2_bwwo5"]
+[ext_resource type="PackedScene" uid="uid://d12p2lwtdaxmg" path="res://scenes/animations/scale-animation.tscn" id="2_skrry"]
+[ext_resource type="PackedScene" uid="uid://du14be5ef2b5n" path="res://scenes/animations/rotation-animation.tscn" id="3_ofdxm"]
+[ext_resource type="AudioStream" uid="uid://csrmjanrr61uj" path="res://assets/kenney_interface-sounds/Audio/glitch_004.ogg" id="3_skrry"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ofdxm"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.67, 0.67, 0.67, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kstap"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="ElevatedButton" type="Button" unique_id=378138671]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qcdi4")
+elevation = 8
+left_margin = 10
+top_margin = 10
+right_margin = 10
+bottom_margin = 10
+
+[node name="AnimControl" type="Control" parent="." unique_id=1364451543]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 1
+
+[node name="BottomMargin" type="MarginContainer" parent="AnimControl" unique_id=1216173779]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 6
+
+[node name="BottomPanel" type="PanelContainer" parent="AnimControl/BottomMargin" unique_id=1559721637]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_ofdxm")
+
+[node name="TopMargin" type="MarginContainer" parent="AnimControl" unique_id=1392690535]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_bottom = 6
+
+[node name="TopPanel" type="PanelContainer" parent="AnimControl/TopMargin" unique_id=1358065199]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_kstap")
+
+[node name="ContentMargin" type="MarginContainer" parent="AnimControl/TopMargin" unique_id=1242931077]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Icon" type="TextureRect" parent="AnimControl/TopMargin/ContentMargin" unique_id=1320103620]
+unique_name_in_owner = true
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="AnimControl/TopMargin/ContentMargin" unique_id=863601431]
+unique_name_in_owner = true
+modulate = Color(0.24705882, 0.3254902, 0.4, 1)
+layout_mode = 2
+size_flags_vertical = 1
+mouse_filter = 1
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ReadyScaleAnimation" parent="AnimControl" unique_id=1721541668 instance=ExtResource("2_skrry")]
+layout_mode = 1
+duration = 0.4
+transition_type = 10
+play_on_ready = true
+
+[node name="ReadyRotationAnimation" parent="AnimControl" unique_id=442612456 instance=ExtResource("3_ofdxm")]
+layout_mode = 1
+duration = 0.25
+play_on_ready = true
+
+[node name="AudioStreamPlayer_Down" type="AudioStreamPlayer" parent="." unique_id=1727948358]
+unique_name_in_owner = true
+stream = ExtResource("2_bwwo5")
+pitch_scale = 0.9
+
+[node name="AudioStreamPlayer_AlreadyDown" type="AudioStreamPlayer" parent="." unique_id=1808579327]
+unique_name_in_owner = true
+stream = ExtResource("3_skrry")
+
+[connection signal="button_down" from="." to="." method="_on_button_down"]
+[connection signal="button_up" from="." to="." method="_on_button_up"]

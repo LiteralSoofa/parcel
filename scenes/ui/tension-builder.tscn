@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://jm72ag1tr71d"]
+
+[ext_resource type="Script" uid="uid://b8un5hnb5j4hw" path="res://scripts/ui/tension-builder.gd" id="1_hrlya"]
+[ext_resource type="AudioStream" uid="uid://dobnk2smpfrsn" path="res://assets/kenney_interface-sounds/Audio/tick_004.ogg" id="3_rhj6u"]
+
+[sub_resource type="Gradient" id="Gradient_6vb5d"]
+colors = PackedColorArray(18.892157, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hrlya"]
+gradient = SubResource("Gradient_6vb5d")
+width = 50
+
+[sub_resource type="Gradient" id="Gradient_uimqm"]
+colors = PackedColorArray(0, 0, 0, 0, 18.328726, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4d1cq"]
+gradient = SubResource("Gradient_uimqm")
+width = 50
+
+[sub_resource type="Gradient" id="Gradient_ybvai"]
+offsets = PackedFloat32Array(0, 0.9988795)
+colors = PackedColorArray(0, 0, 0, 0, 18.892157, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4d1cq"]
+gradient = SubResource("Gradient_ybvai")
+width = 50
+height = 50
+fill_from = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_rhj6u"]
+colors = PackedColorArray(18.892157, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jyjbe"]
+gradient = SubResource("Gradient_rhj6u")
+width = 50
+height = 50
+fill_from = Vector2(1, 1)
+
+[node name="TensionBuilder" type="Control" unique_id=427225292]
+z_index = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hrlya")
+
+[node name="Border" type="Control" parent="." unique_id=817340109]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Left" type="TextureRect" parent="Border" unique_id=1816546719]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 50.0
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_hrlya")
+
+[node name="Right" type="TextureRect" parent="Border" unique_id=826034865]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -50.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_4d1cq")
+
+[node name="Top" type="TextureRect" parent="Border" unique_id=850699308]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+texture = SubResource("GradientTexture2D_4d1cq")
+
+[node name="Bottom" type="TextureRect" parent="Border" unique_id=90297026]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = SubResource("GradientTexture2D_jyjbe")
+
+[node name="TickPlayer" type="AudioStreamPlayer" parent="." unique_id=1757760476]
+unique_name_in_owner = true
+stream = ExtResource("3_rhj6u")
+pitch_scale = 1.75
+
+[node name="TockPlayer" type="AudioStreamPlayer" parent="." unique_id=974300923]
+unique_name_in_owner = true
+stream = ExtResource("3_rhj6u")
+pitch_scale = 0.5

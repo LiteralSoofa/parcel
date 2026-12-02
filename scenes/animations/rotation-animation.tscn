@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://du14be5ef2b5n"]
+
+[ext_resource type="Script" uid="uid://cl6eon27thm1p" path="res://scripts/animations/rotation-animation.gd" id="1_v6ie8"]
+
+[node name="RotationAnimation" type="Control" unique_id=1721541668]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_v6ie8")

@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://ba0kkaqgekfng"]
+
+[ext_resource type="Shader" uid="uid://d3gqnwbrka55s" path="res://scripts/shaders/blur.gdshader" id="1_gr7rl"]
+[ext_resource type="Script" uid="uid://buatvoxlwpurs" path="res://scripts/ui/blur-panel.gd" id="2_w1toy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_olis6"]
+shader = ExtResource("1_gr7rl")
+shader_parameter/blur_size = 5.0
+shader_parameter/blur_direction = Vector2(1, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gr7rl"]
+shader = ExtResource("1_gr7rl")
+shader_parameter/blur_size = 3.0000001425
+shader_parameter/blur_direction = Vector2(1, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w1toy"]
+shader = ExtResource("1_gr7rl")
+shader_parameter/blur_size = 3.0000001425
+shader_parameter/blur_direction = Vector2(0, 1)
+
+[node name="BlurPanel" type="Control" unique_id=19212235]
+material = SubResource("ShaderMaterial_olis6")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_w1toy")
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=220044683]
+copy_mode = 2
+rect = Rect2(0, 0, 0, 0)
+
+[node name="BlurPanel" type="ColorRect" parent="." unique_id=697527773]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_gr7rl")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BackBufferCopy2" type="BackBufferCopy" parent="." unique_id=1226359811]
+copy_mode = 2
+rect = Rect2(0, 0, 1, 1)
+
+[node name="BlurPanel2" type="ColorRect" parent="." unique_id=488214993]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_w1toy")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3

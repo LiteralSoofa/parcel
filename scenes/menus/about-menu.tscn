@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://bw5o24kr5ov8i"]
+
+[ext_resource type="Script" uid="uid://b235dcfr2kfyy" path="res://scripts/menus/about-menu.gd" id="1_v0cwa"]
+[ext_resource type="Texture2D" uid="uid://dc2ykr032k264" path="res://assets/kenney_board-game-icons/PNG/Double (128px)/arrow_right_curve.png" id="1_xbou1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v0cwa"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c1d0q"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_v0cwa"]
+font_size = 24
+
+[node name="AboutMenu" type="Control" unique_id=1363852162]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v0cwa")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1412179315]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="TopPanel" type="PanelContainer" parent="VBoxContainer" unique_id=100711546]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_v0cwa")
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/TopPanel" unique_id=1013079916]
+layout_mode = 2
+color = Color(0, 0, 0, 0.49019608)
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/TopPanel" unique_id=922061950]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TopPanel/MarginContainer" unique_id=1459655253]
+layout_mode = 2
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="VBoxContainer/TopPanel/MarginContainer/HBoxContainer" unique_id=1423078211]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+stretch_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/TopPanel/MarginContainer/HBoxContainer/AspectRatioContainer" unique_id=551899975]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Button" type="Button" parent="VBoxContainer/TopPanel/MarginContainer/HBoxContainer/AspectRatioContainer/MarginContainer" unique_id=1678720081]
+layout_mode = 2
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/TopPanel/MarginContainer/HBoxContainer/AspectRatioContainer/MarginContainer/Button" unique_id=758857990]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_xbou1")
+expand_mode = 1
+flip_h = true
+
+[node name="Control" type="Control" parent="VBoxContainer/TopPanel/MarginContainer/HBoxContainer" unique_id=470449760]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="MainPanel" type="PanelContainer" parent="VBoxContainer" unique_id=1904113801]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 9.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_c1d0q")
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/MainPanel" unique_id=51913292]
+layout_mode = 2
+color = Color(0, 0, 0, 0.19607843)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/MainPanel" unique_id=985396383]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/MainPanel/ScrollContainer" unique_id=1356501015]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Label" type="Label" parent="VBoxContainer/MainPanel/ScrollContainer/MarginContainer" unique_id=583265619]
+layout_mode = 2
+size_flags_vertical = 1
+text = "DEVELOPMENT
+LiteralSoofa"
+label_settings = SubResource("LabelSettings_v0cwa")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="VBoxContainer/TopPanel/MarginContainer/HBoxContainer/AspectRatioContainer/MarginContainer/Button" to="." method="_on_button_pressed"]

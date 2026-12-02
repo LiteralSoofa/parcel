@@ -1,0 +1,180 @@
+[gd_scene format=3 uid="uid://bk5u2ex2elfcw"]
+
+[ext_resource type="Script" uid="uid://dgsuv8fqm88lr" path="res://scripts/menus/main-menu.gd" id="1_rk22q"]
+[ext_resource type="Texture2D" uid="uid://cwqugmi6xajdi" path="res://assets/logos/title_dropshadow.png" id="2_u5q5y"]
+[ext_resource type="Script" uid="uid://cjgpuyqe3bebq" path="res://scripts/animations/scale-animation.gd" id="4_lme6y"]
+[ext_resource type="Texture2D" uid="uid://b3qixr37c7e70" path="res://assets/kenney_game-icons/PNG/White/2x/trophy.png" id="5_41uvu"]
+[ext_resource type="PackedScene" uid="uid://650wcamyebdd" path="res://scenes/ui/input-blocker.tscn" id="5_bk00v"]
+[ext_resource type="Script" uid="uid://cl6eon27thm1p" path="res://scripts/animations/rotation-animation.gd" id="5_kh00g"]
+[ext_resource type="Texture2D" uid="uid://cx6ttcsvmae4g" path="res://assets/kenney_game-icons/PNG/White/2x/wrench.png" id="6_8pln6"]
+[ext_resource type="Script" uid="uid://d2aa8kqc5t444" path="res://addons/ya3/animators/control_animators/slide_animator.gd" id="6_lme6y"]
+[ext_resource type="Texture2D" uid="uid://c66vkytjoc0uc" path="res://assets/kenney_game-icons/PNG/White/2x/information.png" id="6_wol2m"]
+[ext_resource type="Script" uid="uid://bnrhmyx316j32" path="res://addons/ya3/animators/control_animators/modulate_animator.gd" id="7_kh00g"]
+
+[node name="MainMenu" type="Control" unique_id=471205999]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rk22q")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=701093550]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=640829042]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 50
+
+[node name="Control" type="Control" parent="VBoxContainer/MarginContainer" unique_id=1131032799]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/MarginContainer/Control" unique_id=1712671730]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("2_u5q5y")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ScaleAnimation" type="Control" parent="VBoxContainer/MarginContainer/Control/TextureRect" unique_id=719600574]
+anchors_preset = 0
+offset_left = -50.0
+offset_right = -10.0
+offset_bottom = 40.0
+script = ExtResource("4_lme6y")
+transition_type = 5
+play_on_ready = true
+metadata/_custom_type_script = "uid://cjgpuyqe3bebq"
+
+[node name="RotationAnimation" type="Control" parent="VBoxContainer/MarginContainer/Control/TextureRect" unique_id=1737844660]
+anchors_preset = 0
+offset_left = -50.0
+offset_right = -10.0
+offset_bottom = 40.0
+script = ExtResource("5_kh00g")
+transition_type = 6
+ease_type = 1
+play_on_ready = true
+metadata/_custom_type_script = "uid://cl6eon27thm1p"
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer" unique_id=1429487985]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.75
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/MarginContainer2" unique_id=1208295159]
+layout_mode = 2
+alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/HBoxContainer" unique_id=1871484165]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+alignment = 2
+
+[node name="Button_Achievements" type="TextureButton" parent="VBoxContainer/MarginContainer2/HBoxContainer/VBoxContainer2" unique_id=1426978915]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture_normal = ExtResource("5_41uvu")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Button_Credits" type="TextureButton" parent="VBoxContainer/MarginContainer2/HBoxContainer/VBoxContainer2" unique_id=539640683]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture_normal = ExtResource("6_wol2m")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/HBoxContainer" unique_id=1951725344]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 5.5
+theme_override_constants/separation = 30
+
+[node name="Button_Play" type="Button" parent="VBoxContainer/MarginContainer2/HBoxContainer/VBoxContainer" unique_id=1843864416]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 70
+text = "PLAY"
+flat = true
+
+[node name="Control" type="Control" parent="VBoxContainer/MarginContainer2/HBoxContainer/VBoxContainer" unique_id=923856913]
+layout_mode = 2
+
+[node name="Button_Tutorial" type="Button" parent="VBoxContainer/MarginContainer2/HBoxContainer/VBoxContainer" unique_id=416297385]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 35
+text = "How to Play"
+flat = true
+
+[node name="Button_Quit" type="Button" parent="VBoxContainer/MarginContainer2/HBoxContainer/VBoxContainer" unique_id=573060880]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 35
+text = "Quit"
+flat = true
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/HBoxContainer" unique_id=1742420452]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 2
+
+[node name="Button_Settings" type="TextureButton" parent="VBoxContainer/MarginContainer2/HBoxContainer/VBoxContainer3" unique_id=2051974102]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture_normal = ExtResource("6_8pln6")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="InputBlocker" parent="." unique_id=14641708 instance=ExtResource("5_bk00v")]
+layout_mode = 1
+duration = 1.0
+
+[node name="SlideLeftAnimator" type="Node" parent="." unique_id=64938003]
+unique_name_in_owner = true
+script = ExtResource("6_lme6y")
+duration = 0.1
+metadata/_custom_type_script = "uid://d2aa8kqc5t444"
+
+[node name="SlideRightAnimator" type="Node" parent="." unique_id=676151761]
+unique_name_in_owner = true
+script = ExtResource("6_lme6y")
+direction = Vector2(1, 0)
+duration = 0.1
+metadata/_custom_type_script = "uid://d2aa8kqc5t444"
+
+[node name="ModulateAnimator" type="Node" parent="." unique_id=62992077]
+unique_name_in_owner = true
+script = ExtResource("7_kh00g")
+duration = 0.02
+ease_type = 3
+metadata/_custom_type_script = "uid://bnrhmyx316j32"
+
+[connection signal="pressed" from="VBoxContainer/MarginContainer2/HBoxContainer/VBoxContainer2/Button_Achievements" to="." method="_on_achievements_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/MarginContainer2/HBoxContainer/VBoxContainer2/Button_Credits" to="." method="_on_button_credits_pressed"]
+[connection signal="pressed" from="VBoxContainer/MarginContainer2/HBoxContainer/VBoxContainer/Button_Play" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/MarginContainer2/HBoxContainer/VBoxContainer/Button_Tutorial" to="." method="_on_tutorial_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/MarginContainer2/HBoxContainer/VBoxContainer/Button_Quit" to="." method="_handle_back"]
+[connection signal="pressed" from="VBoxContainer/MarginContainer2/HBoxContainer/VBoxContainer3/Button_Settings" to="." method="_on_settings_button_pressed"]

@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://c7l4l8xcnnmvs"]
+
+[ext_resource type="Script" uid="uid://dju78owtvfmjf" path="res://scripts/ui/life-widget.gd" id="1_n8tbg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_n8tbg"]
+font_size = 22
+
+[node name="LifeWidget" type="Control" unique_id=27860609]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_n8tbg")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=472337637]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=1423689103]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Renewing in
+00:00"
+label_settings = SubResource("LabelSettings_n8tbg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="HBoxContainer" unique_id=67280241]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.1
+
+[node name="LifeContainer" type="HBoxContainer" parent="HBoxContainer" unique_id=48129456]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+theme_override_constants/separation = 0

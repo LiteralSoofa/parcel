@@ -1,0 +1,321 @@
+[gd_scene format=3 uid="uid://cxpekxoh42722"]
+
+[ext_resource type="Script" uid="uid://urqfnehx8re1" path="res://scripts/ui/pop-ups/end-game-popup.gd" id="1_78c74"]
+[ext_resource type="StyleBox" uid="uid://35xivwrtdkin" path="res://styles/pop-up-background.tres" id="2_s3dx3"]
+[ext_resource type="LabelSettings" uid="uid://cun715m5bjio0" path="res://styles/pop-up-title.tres" id="3_qeob7"]
+[ext_resource type="LabelSettings" uid="uid://drdmnx8sv7wbw" path="res://styles/pop-up-body.tres" id="4_x82m3"]
+[ext_resource type="PackedScene" uid="uid://v2jrpws85q3x" path="res://scenes/ui/elevated-button.tscn" id="5_yr1di"]
+[ext_resource type="PackedScene" uid="uid://d12p2lwtdaxmg" path="res://scenes/animations/scale-animation.tscn" id="6_0ihoc"]
+[ext_resource type="Texture2D" uid="uid://lturboxghm7w" path="res://assets/kenney_game-icons/PNG/White/2x/exitLeft.png" id="6_doyxj"]
+[ext_resource type="Texture2D" uid="uid://dswhafuqpkm4c" path="res://assets/kenney_game-icons/PNG/White/2x/star.png" id="6_esc6p"]
+[ext_resource type="Script" uid="uid://cl7bg5ra1p45p" path="res://addons/ya3/animators/control_animators/scale_animator.gd" id="7_rscth"]
+[ext_resource type="Texture2D" uid="uid://dg4smhm4t6cs8" path="res://assets/kenney_game-icons/PNG/White/2x/arrowRight.png" id="7_vgteb"]
+[ext_resource type="Texture2D" uid="uid://dak5oe1u6wsgj" path="res://assets/kenney_game-icons/PNG/White/2x/return.png" id="8_tfgsf"]
+[ext_resource type="PackedScene" uid="uid://650wcamyebdd" path="res://scenes/ui/input-blocker.tscn" id="10_tfgsf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cir1a"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 0, 0, 0.21176471)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cen82"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 0.76862746, 0, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[node name="EndGamePopup" type="Control" unique_id=100168424]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_78c74")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2098793714]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.39215687)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1787378607]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_styles/panel = ExtResource("2_s3dx3")
+
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer" unique_id=684766076]
+layout_mode = 2
+theme_override_constants/margin_left = 58
+theme_override_constants/margin_top = 44
+theme_override_constants/margin_right = 58
+theme_override_constants/margin_bottom = 44
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer2" unique_id=969192022]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer2/VBoxContainer" unique_id=1060058645]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 6
+text = "Time's Up!"
+label_settings = ExtResource("3_qeob7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer2/VBoxContainer" unique_id=2084643881]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer2/VBoxContainer/VBoxContainer" unique_id=1809901015]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer2/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=1906643249]
+layout_mode = 2
+text = "Score:"
+label_settings = ExtResource("4_x82m3")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="PanelContainer/MarginContainer2/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=744458986]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+label_settings = ExtResource("4_x82m3")
+
+[node name="ScoreBar" type="ProgressBar" parent="PanelContainer/MarginContainer2/VBoxContainer/VBoxContainer" unique_id=627511160]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_cir1a")
+theme_override_styles/fill = SubResource("StyleBoxFlat_cen82")
+step = 0.001
+allow_greater = true
+show_percentage = false
+
+[node name="Control3" type="Control" parent="PanelContainer/MarginContainer2/VBoxContainer/VBoxContainer" unique_id=1489152545]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ReadyScaleAnimation" parent="PanelContainer" unique_id=1721541668 instance=ExtResource("6_0ihoc")]
+layout_mode = 2
+duration = 0.2
+play_on_ready = true
+
+[node name="Control" type="Control" parent="PanelContainer" unique_id=799294645]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/Control" unique_id=803425172]
+custom_minimum_size = Vector2(100, 150)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -25.0
+offset_right = 150.0
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="ElevButton_Back" parent="PanelContainer/Control/HBoxContainer2" unique_id=378138671 instance=ExtResource("5_yr1di")]
+unique_name_in_owner = true
+modulate = Color(1, 0.38039216, 0.38039216, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+corner_radius = 100
+left_margin = 15
+top_margin = 15
+right_margin = 20
+bottom_margin = 20
+icon_texture = ExtResource("6_doyxj")
+icon_tint = Color(0.24705882, 0.3254902, 0.4, 1)
+button_tint = Color(1, 0.38039216, 0.38039216, 1)
+
+[node name="ElevButton_Next" parent="PanelContainer/Control/HBoxContainer2" unique_id=482743676 instance=ExtResource("5_yr1di")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+corner_radius = 100
+left_margin = 15
+top_margin = 15
+right_margin = 15
+bottom_margin = 15
+icon_texture = ExtResource("7_vgteb")
+icon_tint = Color(0.24705882, 0.3254902, 0.4, 1)
+
+[node name="ElevButton_Retry" parent="PanelContainer/Control/HBoxContainer2" unique_id=1209010015 instance=ExtResource("5_yr1di")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+corner_radius = 100
+left_margin = 15
+top_margin = 15
+right_margin = 20
+bottom_margin = 20
+icon_texture = ExtResource("8_tfgsf")
+icon_tint = Color(0.24705882, 0.3254902, 0.4, 1)
+
+[node name="Control2" type="Control" parent="PanelContainer" unique_id=1510124948]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/Control2" unique_id=1678690986]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -230.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -42
+
+[node name="Star1" type="TextureRect" parent="PanelContainer/Control2/HBoxContainer2" unique_id=1411236552]
+self_modulate = Color(0.7254902, 0.7411765, 0.78039217, 1)
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_rotation = -0.5235988
+texture = ExtResource("6_esc6p")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star1" type="TextureRect" parent="PanelContainer/Control2/HBoxContainer2/Star1" unique_id=1798998119]
+unique_name_in_owner = true
+visible = false
+self_modulate = Color(1, 0.76862746, 0, 1)
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_esc6p")
+
+[node name="Star1Animator" type="Node" parent="PanelContainer/Control2/HBoxContainer2/Star1/Star1" unique_id=948467295]
+unique_name_in_owner = true
+script = ExtResource("7_rscth")
+delay = 0.25
+transition_type = 6
+ease_type = 1
+metadata/_custom_type_script = "uid://cl7bg5ra1p45p"
+
+[node name="Star2" type="TextureRect" parent="PanelContainer/Control2/HBoxContainer2" unique_id=141178324]
+self_modulate = Color(0.7254902, 0.7411765, 0.78039217, 1)
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -28.315)
+texture = ExtResource("6_esc6p")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="PanelContainer/Control2/HBoxContainer2/Star2" unique_id=1656420984]
+unique_name_in_owner = true
+visible = false
+self_modulate = Color(1, 0.76862746, 0, 1)
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_esc6p")
+
+[node name="Star2Animator" type="Node" parent="PanelContainer/Control2/HBoxContainer2/Star2/Star2" unique_id=2141762126]
+unique_name_in_owner = true
+script = ExtResource("7_rscth")
+delay = 0.5
+transition_type = 6
+ease_type = 1
+metadata/_custom_type_script = "uid://cl7bg5ra1p45p"
+
+[node name="Star3" type="TextureRect" parent="PanelContainer/Control2/HBoxContainer2" unique_id=1151681920]
+self_modulate = Color(0.7254902, 0.7411765, 0.78039217, 1)
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_rotation = 0.5235988
+texture = ExtResource("6_esc6p")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="PanelContainer/Control2/HBoxContainer2/Star3" unique_id=1919329587]
+unique_name_in_owner = true
+visible = false
+self_modulate = Color(1, 0.76862746, 0, 1)
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_esc6p")
+
+[node name="Star3Animator" type="Node" parent="PanelContainer/Control2/HBoxContainer2/Star3/Star3" unique_id=850635840]
+unique_name_in_owner = true
+script = ExtResource("7_rscth")
+delay = 1.25
+transition_type = 6
+ease_type = 1
+metadata/_custom_type_script = "uid://cl7bg5ra1p45p"
+
+[node name="InputBlocker" parent="." unique_id=14641708 instance=ExtResource("10_tfgsf")]
+layout_mode = 1
+duration = 1.5
+
+[connection signal="pressed" from="PanelContainer/Control/HBoxContainer2/ElevButton_Back" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="PanelContainer/Control/HBoxContainer2/ElevButton_Next" to="." method="_on_next_button_pressed"]
+[connection signal="pressed" from="PanelContainer/Control/HBoxContainer2/ElevButton_Retry" to="." method="_on_retry_button_pressed"]

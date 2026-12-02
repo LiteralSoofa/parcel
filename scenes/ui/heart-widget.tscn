@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b2b2igffuet8c"]
+
+[ext_resource type="Texture2D" uid="uid://w8o2q8k2p6et" path="res://assets/kenney_board-game-icons/PNG/Double (128px)/suit_hearts.png" id="1_hnt0x"]
+[ext_resource type="Script" uid="uid://bdt5o2fhqiem5" path="res://scripts/ui/heart-widget.gd" id="1_ixvvh"]
+
+[node name="HeartWidget" type="AspectRatioContainer" unique_id=112636727]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -5.0
+offset_bottom = -311.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("1_ixvvh")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2072711206]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=34447366]
+layout_mode = 2
+texture = ExtResource("1_hnt0x")
+expand_mode = 1

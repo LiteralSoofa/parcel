@@ -1,0 +1,245 @@
+[gd_scene format=3 uid="uid://c4y8ebvey2hpf"]
+
+[ext_resource type="Script" uid="uid://b3u5ngy7tvit3" path="res://scripts/ui/pop-ups/play-level-popup.gd" id="1_7a6i6"]
+[ext_resource type="StyleBox" uid="uid://35xivwrtdkin" path="res://styles/pop-up-background.tres" id="2_1nhxr"]
+[ext_resource type="Texture2D" uid="uid://d32vmtlqytdis" path="res://assets/kenney_game-icons/PNG/White/2x/arrowLeft.png" id="2_3xla5"]
+[ext_resource type="Texture2D" uid="uid://c03vrs8uljui7" path="res://assets/kenney_game-icons/PNG/White/2x/right.png" id="3_0o3ci"]
+[ext_resource type="LabelSettings" uid="uid://cun715m5bjio0" path="res://styles/pop-up-title.tres" id="3_xsh1k"]
+[ext_resource type="PackedScene" uid="uid://v2jrpws85q3x" path="res://scenes/ui/elevated-button.tscn" id="4_8j3yp"]
+[ext_resource type="LabelSettings" uid="uid://drdmnx8sv7wbw" path="res://styles/pop-up-body.tres" id="4_fbuft"]
+[ext_resource type="Texture2D" uid="uid://dt8eaxymeg4b4" path="res://assets/icons/chaos.png" id="4_m3rkn"]
+[ext_resource type="Texture2D" uid="uid://dtkgrim8i1dep" path="res://assets/kenney_board-game-icons/PNG/Double (128px)/hourglass.png" id="5_olx2h"]
+[ext_resource type="Texture2D" uid="uid://c1kblc45mvith" path="res://assets/icons/target.png" id="6_j51ie"]
+[ext_resource type="PackedScene" uid="uid://d12p2lwtdaxmg" path="res://scenes/animations/scale-animation.tscn" id="6_nv2gh"]
+[ext_resource type="PackedScene" uid="uid://650wcamyebdd" path="res://scenes/ui/input-blocker.tscn" id="9_b04dn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4d1cq"]
+font_size = 24
+font_color = Color(0.24594375, 0.3238373, 0.40169263, 1)
+
+[node name="PlayLevelPopup" type="Control" unique_id=411554001]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7a6i6")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2002889990]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.39215687)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1034642701]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_styles/panel = ExtResource("2_1nhxr")
+
+[node name="ChaosPanel" type="MarginContainer" parent="PanelContainer" unique_id=826257971]
+unique_name_in_owner = true
+visible = false
+clip_contents = true
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="PanelContainer/ChaosPanel" unique_id=466003996]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/ChaosPanel/Control2" unique_id=505978326]
+modulate = Color(0.24705882, 0.3254902, 0.4, 0.16078432)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 170.0
+offset_top = 40.0
+offset_right = 170.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_m3rkn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FastPanel" type="MarginContainer" parent="PanelContainer" unique_id=437801607]
+unique_name_in_owner = true
+visible = false
+clip_contents = true
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="PanelContainer/FastPanel" unique_id=1057121969]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/FastPanel/Control2" unique_id=17242478]
+modulate = Color(0.24705882, 0.3254902, 0.4, 0.16078432)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 170.0
+offset_top = 40.0
+offset_right = 170.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_olx2h")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OneShotPanel" type="MarginContainer" parent="PanelContainer" unique_id=163258374]
+unique_name_in_owner = true
+visible = false
+clip_contents = true
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="PanelContainer/OneShotPanel" unique_id=198005364]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/OneShotPanel/Control2" unique_id=1389391696]
+modulate = Color(0.24705882, 0.3254902, 0.4, 0.16078432)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 120.0
+offset_top = 40.0
+offset_right = 100.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_j51ie")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer" unique_id=1020255819]
+layout_mode = 2
+theme_override_constants/margin_left = 38
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 38
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer2" unique_id=571132403]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LevelName" type="Label" parent="PanelContainer/MarginContainer2/VBoxContainer" unique_id=144559931]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 6
+text = "Level 0"
+label_settings = ExtResource("3_xsh1k")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer2/VBoxContainer" unique_id=898201107]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer2/VBoxContainer/MarginContainer" unique_id=1492659592]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="LevelDescription" type="Label" parent="PanelContainer/MarginContainer2/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1592918556]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_vertical = 6
+text = "Use any words to reach the target scores in 120 seconds."
+label_settings = ExtResource("4_fbuft")
+autowrap_mode = 3
+
+[node name="Scores" type="Label" parent="PanelContainer/MarginContainer2/VBoxContainer/MarginContainer/VBoxContainer" unique_id=90843159]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 6
+text = "1 Star: 100
+2 Stars: 200
+3 Stars: 300"
+label_settings = ExtResource("4_fbuft")
+
+[node name="StartingLetter" type="Label" parent="PanelContainer/MarginContainer2/VBoxContainer/MarginContainer/VBoxContainer" unique_id=84108912]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Starting Letter: "
+label_settings = SubResource("LabelSettings_4d1cq")
+
+[node name="PollSize" type="Label" parent="PanelContainer/MarginContainer2/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1723424518]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Poll Size: "
+label_settings = SubResource("LabelSettings_4d1cq")
+
+[node name="LetterPoll" type="Label" parent="PanelContainer/MarginContainer2/VBoxContainer/MarginContainer/VBoxContainer" unique_id=386408313]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 70)
+layout_mode = 2
+text = "Letter Poll: A B C D E A B C D E A B C D E A B C D E A B C D E A"
+label_settings = SubResource("LabelSettings_4d1cq")
+autowrap_mode = 3
+
+[node name="ReadyScaleAnimation" parent="PanelContainer" unique_id=1721541668 instance=ExtResource("6_nv2gh")]
+layout_mode = 2
+mouse_filter = 0
+duration = 0.2
+play_on_ready = true
+
+[node name="Control" type="Control" parent="PanelContainer" unique_id=1010650582]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/Control" unique_id=707555448]
+custom_minimum_size = Vector2(100, 150)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -25.0
+offset_right = 150.0
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="ElevatedButton_Back" parent="PanelContainer/Control/HBoxContainer2" unique_id=378138671 instance=ExtResource("4_8j3yp")]
+layout_mode = 2
+size_flags_horizontal = 3
+corner_radius = 100
+left_margin = 15
+top_margin = 15
+right_margin = 15
+bottom_margin = 15
+icon_texture = ExtResource("2_3xla5")
+icon_tint = Color(0.24705882, 0.3254902, 0.4, 1)
+
+[node name="ElevatedButton_Play" parent="PanelContainer/Control/HBoxContainer2" unique_id=1104638182 instance=ExtResource("4_8j3yp")]
+layout_mode = 2
+size_flags_horizontal = 3
+corner_radius = 100
+left_margin = 25
+top_margin = 15
+right_margin = 15
+bottom_margin = 15
+icon_texture = ExtResource("3_0o3ci")
+icon_tint = Color(0.24705882, 0.3254902, 0.4, 1)
+
+[node name="InputBlocker" parent="." unique_id=14641708 instance=ExtResource("9_b04dn")]
+layout_mode = 1
+
+[connection signal="pressed" from="PanelContainer/Control/HBoxContainer2/ElevatedButton_Back" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="PanelContainer/Control/HBoxContainer2/ElevatedButton_Play" to="." method="_on_play_button_pressed"]

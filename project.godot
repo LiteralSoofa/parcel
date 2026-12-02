@@ -1,0 +1,71 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[admob]
+
+general/android/app_id="ca-app-pub-3152360879626574~5138715951"
+
+[application]
+
+config/name="Parcel"
+run/main_scene="uid://djla3isxog0h"
+config/quit_on_go_back=false
+config/features=PackedStringArray("4.7", "Mobile")
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/stretch_mode=2
+boot_splash/image="uid://cabx6ci07pr31"
+config/icon="uid://pvo4arky5otx"
+boot_splash/minimum_display_time=1000
+
+[autoload]
+
+Wordbook="*uid://dj7gqq4ym5s7g"
+Events="*uid://cfnmwf8j5gptv"
+LevelManager="*uid://dx8gwj0y3vbff"
+SaveManager="*uid://ojlb8kv7dkly"
+AdManager="*uid://tv3ih4gfn78b"
+LifeManager="*uid://beae8foqe7xri"
+Settings="*uid://d3nttuybpj251"
+AudioManager="*uid://biksdya66ty0y"
+BackgroundManager="*uid://dn4uyadfrdvtt"
+GodotPlayGameServices="*uid://b0e26jvromrv"
+SignInClient="*uid://ba33cyujhy42k"
+AchievementsClient="*uid://d34kxw110iyh6"
+AchievementsManager="*uid://d25tfcew2pmc6"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1440
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/GodotPlayGameServices/plugin.cfg", "res://addons/admob/plugin.cfg")
+
+[gui]
+
+theme/custom_font="uid://cwhcln24g0qb5"
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://addons/admob/gdscript/sample/translations/admob_sample.en.translation", "res://addons/admob/gdscript/sample/translations/admob_sample.pt_BR.translation", "res://addons/admob/gdscript/sample/translations/admob_sample.es.translation", "res://addons/admob/gdscript/sample/translations/admob_sample.zh_CN.translation", "res://addons/admob/gdscript/sample/translations/admob_sample.ja.translation")
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true

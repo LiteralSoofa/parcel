@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d11gqn8c62114"]
+
+[ext_resource type="Script" uid="uid://bww8gr4gibk56" path="res://scripts/ambience-player.gd" id="1_ef7cc"]
+
+[node name="AmbiencePlayer" type="AudioStreamPlayer" unique_id=1138533292]
+script = ExtResource("1_ef7cc")

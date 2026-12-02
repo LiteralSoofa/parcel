@@ -1,0 +1,273 @@
+[gd_scene format=3 uid="uid://o72krg7fgh5b"]
+
+[ext_resource type="Script" uid="uid://jwres3t2187g" path="res://scripts/ui/level-btn.gd" id="1_t51n5"]
+[ext_resource type="Texture2D" uid="uid://dswhafuqpkm4c" path="res://assets/kenney_game-icons/PNG/White/2x/star.png" id="2_f4rcd"]
+[ext_resource type="AudioStream" uid="uid://s068q3kawr5n" path="res://assets/kenney_interface-sounds/Audio/click_002.ogg" id="2_oc7h4"]
+[ext_resource type="Texture2D" uid="uid://b5jw3vsoo7lx6" path="res://assets/kenney_board-game-icons/PNG/Double (128px)/lock_closed.png" id="3_57yu6"]
+[ext_resource type="Texture2D" uid="uid://dt8eaxymeg4b4" path="res://assets/icons/chaos.png" id="3_eyv11"]
+[ext_resource type="AudioStream" uid="uid://csrmjanrr61uj" path="res://assets/kenney_interface-sounds/Audio/glitch_004.ogg" id="3_f4rcd"]
+[ext_resource type="Texture2D" uid="uid://c1kblc45mvith" path="res://assets/icons/target.png" id="4_ccmwp"]
+[ext_resource type="Texture2D" uid="uid://dtkgrim8i1dep" path="res://assets/kenney_board-game-icons/PNG/Double (128px)/hourglass.png" id="4_t8h8f"]
+[ext_resource type="Script" uid="uid://cjgpuyqe3bebq" path="res://scripts/animations/scale-animation.gd" id="6_t8h8f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t51n5"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57yu6"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.70007217, 0.7000722, 0.7000721, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eyv11"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_t8h8f"]
+font_size = 35
+font_color = Color(0.24158385, 0.241584, 0.24158406, 1)
+
+[node name="LevelBtn" type="PanelContainer" unique_id=1123450340]
+custom_minimum_size = Vector2(110, 110)
+offset_right = 110.0
+offset_bottom = 110.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_t51n5")
+script = ExtResource("1_t51n5")
+elevation = 10
+
+[node name="Control" type="Control" parent="." unique_id=1800357778]
+propagate_maximum_size = true
+layout_mode = 2
+mouse_filter = 1
+
+[node name="AnimControl" type="Control" parent="Control" unique_id=491454820]
+unique_name_in_owner = true
+propagate_maximum_size = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="BottomMarginContainer" type="MarginContainer" parent="Control/AnimControl" unique_id=1394886982]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 6
+
+[node name="BottomPanel" type="PanelContainer" parent="Control/AnimControl/BottomMarginContainer" unique_id=575287043]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_57yu6")
+
+[node name="TopMarginContainer" type="MarginContainer" parent="Control/AnimControl" unique_id=2095188180]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_bottom = 6
+
+[node name="TopPanel" type="PanelContainer" parent="Control/AnimControl/TopMarginContainer" unique_id=1379121619]
+clip_contents = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_eyv11")
+
+[node name="ChaosPanel" type="MarginContainer" parent="Control/AnimControl/TopMarginContainer/TopPanel" unique_id=799186102]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="Control/AnimControl/TopMarginContainer/TopPanel/ChaosPanel" unique_id=506098618]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control/AnimControl/TopMarginContainer/TopPanel/ChaosPanel/Control2" unique_id=1165960086]
+modulate = Color(0.6, 0.6, 0.6, 0.2901961)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 25.0
+offset_top = -30.0
+offset_right = 20.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_eyv11")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FastPanel" type="MarginContainer" parent="Control/AnimControl/TopMarginContainer/TopPanel" unique_id=385117934]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="Control/AnimControl/TopMarginContainer/TopPanel/FastPanel" unique_id=430133127]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control/AnimControl/TopMarginContainer/TopPanel/FastPanel/Control2" unique_id=460412388]
+modulate = Color(0.6, 0.6, 0.6, 0.2901961)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -30.0
+offset_right = 15.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_t8h8f")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OneShotPanel" type="MarginContainer" parent="Control/AnimControl/TopMarginContainer/TopPanel" unique_id=826265402]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="Control/AnimControl/TopMarginContainer/TopPanel/OneShotPanel" unique_id=1124012280]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control/AnimControl/TopMarginContainer/TopPanel/OneShotPanel/Control2" unique_id=949578174]
+modulate = Color(0.6, 0.6, 0.6, 0.2901961)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -15.0
+offset_right = 20.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_ccmwp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MarginContainer2" type="MarginContainer" parent="Control/AnimControl/TopMarginContainer/TopPanel" unique_id=1670621596]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="ImageFace" type="VBoxContainer" parent="Control/AnimControl/TopMarginContainer/TopPanel/MarginContainer2" unique_id=925993543]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="LevelName" type="Label" parent="Control/AnimControl/TopMarginContainer/TopPanel/MarginContainer2/ImageFace" unique_id=1246842997]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "1"
+label_settings = SubResource("LabelSettings_t8h8f")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/AnimControl/TopMarginContainer/TopPanel/MarginContainer2/ImageFace" unique_id=211194949]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = -12
+
+[node name="Star1" type="TextureRect" parent="Control/AnimControl/TopMarginContainer/TopPanel/MarginContainer2/ImageFace/HBoxContainer" unique_id=1546306511]
+unique_name_in_owner = true
+modulate = Color(1, 0.76862746, 0, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("2_f4rcd")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="Control/AnimControl/TopMarginContainer/TopPanel/MarginContainer2/ImageFace/HBoxContainer" unique_id=42832157]
+unique_name_in_owner = true
+modulate = Color(1, 0.76862746, 0, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("2_f4rcd")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="Control/AnimControl/TopMarginContainer/TopPanel/MarginContainer2/ImageFace/HBoxContainer" unique_id=922970170]
+unique_name_in_owner = true
+modulate = Color(1, 0.76862746, 0, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("2_f4rcd")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/AnimControl/TopMarginContainer/TopPanel/MarginContainer2" unique_id=305574631]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="LockTexture" type="TextureRect" parent="Control/AnimControl/TopMarginContainer/TopPanel/MarginContainer2/MarginContainer" unique_id=1860855036]
+unique_name_in_owner = true
+modulate = Color(0.55488795, 0.5548876, 0.5548874, 1)
+layout_mode = 2
+texture = ExtResource("3_57yu6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Button" type="Button" parent="Control/AnimControl" unique_id=1691588089]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="ScaleAnimation" type="Node" parent="Control/AnimControl" unique_id=1144347404]
+unique_name_in_owner = true
+script = ExtResource("6_t8h8f")
+duration = 0.5
+transition_type = 10
+metadata/_custom_type_script = "uid://cjgpuyqe3bebq"
+
+[node name="AudioStreamPlayer_Down" type="AudioStreamPlayer" parent="." unique_id=1704272022]
+unique_name_in_owner = true
+stream = ExtResource("2_oc7h4")
+pitch_scale = 0.9
+
+[node name="AudioStreamPlayer_AlreadyDown" type="AudioStreamPlayer" parent="." unique_id=500164226]
+unique_name_in_owner = true
+stream = ExtResource("3_f4rcd")
+
+[connection signal="button_down" from="Control/AnimControl/Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="Control/AnimControl/Button" to="." method="_on_button_button_up"]
+[connection signal="pressed" from="Control/AnimControl/Button" to="." method="_on_button_pressed"]

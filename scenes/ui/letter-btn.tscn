@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://cl5j7prulihly"]
+
+[ext_resource type="Script" uid="uid://dqbeeumsfvrfo" path="res://scripts/ui/letter-btn.gd" id="1_ia8f5"]
+[ext_resource type="AudioStream" uid="uid://s068q3kawr5n" path="res://assets/kenney_interface-sounds/Audio/click_002.ogg" id="2_b063d"]
+[ext_resource type="PackedScene" uid="uid://d12p2lwtdaxmg" path="res://scenes/animations/scale-animation.tscn" id="3_afub6"]
+[ext_resource type="AudioStream" uid="uid://csrmjanrr61uj" path="res://assets/kenney_interface-sounds/Audio/glitch_004.ogg" id="3_ra45g"]
+[ext_resource type="FontFile" uid="uid://c5s3jmgegnynl" path="res://assets/fonts/dejavu-sans-mono-fonts-ttf-2.35/ttf/DejaVuSansMono.ttf" id="5_afub6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iax4f"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a2abc"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.70007217, 0.7000722, 0.7000721, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fqqp3"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_xwm55"]
+font = ExtResource("5_afub6")
+font_size = 40
+font_color = Color(0.30588236, 0.30588236, 0.30588236, 1)
+outline_size = 3
+outline_color = Color(0.30588236, 0.30588236, 0.30588236, 1)
+shadow_size = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_ipx06"]
+font = ExtResource("5_afub6")
+font_size = 22
+font_color = Color(0.68162465, 0.68162465, 0.6816245, 1)
+outline_size = 2
+outline_color = Color(0.68235296, 0.68235296, 0.68235296, 1)
+
+[node name="PanelContainer" type="PanelContainer" unique_id=2141609897]
+custom_minimum_size = Vector2(88, 88)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_iax4f")
+script = ExtResource("1_ia8f5")
+elevation = 8
+
+[node name="Control" type="Control" parent="." unique_id=1411821502]
+layout_mode = 2
+mouse_filter = 1
+
+[node name="AnimControl" type="Control" parent="Control" unique_id=627886362]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 1
+
+[node name="BottomMarginContainer" type="MarginContainer" parent="Control/AnimControl" unique_id=1634543917]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 6
+
+[node name="BottomPanel" type="PanelContainer" parent="Control/AnimControl/BottomMarginContainer" unique_id=1643726058]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_a2abc")
+
+[node name="TopMarginContainer" type="MarginContainer" parent="Control/AnimControl" unique_id=1556345298]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_bottom = 6
+
+[node name="TopPanel" type="PanelContainer" parent="Control/AnimControl/TopMarginContainer" unique_id=1921257733]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fqqp3")
+
+[node name="MarginContainer2" type="MarginContainer" parent="Control/AnimControl/TopMarginContainer/TopPanel" unique_id=1985970934]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="LetterLabel" type="Label" parent="Control/AnimControl/TopMarginContainer/TopPanel/MarginContainer2" unique_id=499673775]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+text = "T"
+label_settings = SubResource("LabelSettings_xwm55")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/AnimControl/TopMarginContainer/TopPanel" unique_id=1293554996]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="LetterScore" type="Label" parent="Control/AnimControl/TopMarginContainer/TopPanel/MarginContainer" unique_id=1104603849]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+label_settings = SubResource("LabelSettings_ipx06")
+vertical_alignment = 2
+
+[node name="ReadyScaleAnimation" parent="Control/AnimControl" unique_id=1721541668 instance=ExtResource("3_afub6")]
+unique_name_in_owner = true
+layout_mode = 1
+duration = 0.5
+transition_type = 10
+play_on_ready = true
+
+[node name="AudioStreamPlayer_Down" type="AudioStreamPlayer" parent="." unique_id=1102325716]
+unique_name_in_owner = true
+stream = ExtResource("2_b063d")
+
+[node name="AudioStreamPlayer_AlreadyDown" type="AudioStreamPlayer" parent="." unique_id=1300951242]
+unique_name_in_owner = true
+stream = ExtResource("3_ra45g")
+
+[node name="Button" type="Button" parent="." unique_id=1302908738]
+layout_mode = 2
+flat = true
+
+[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="Button" to="." method="_on_button_button_up"]
